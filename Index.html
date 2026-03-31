@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Missão Código Secreto</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: black;
+    color: #00ffcc;
+    text-align: center;
+}
+
+.container {
+    margin-top: 80px;
+}
+
+h1 {
+    color: #00ffcc;
+}
+
+#pergunta {
+    font-size: 22px;
+    margin: 20px;
+}
+
+button {
+    padding: 12px 25px;
+    margin: 10px;
+    font-size: 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #00ffcc;
+    color: black;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+#barra {
+    width: 80%;
+    height: 20px;
+    background: #333;
+    margin: auto;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#progresso {
+    height: 100%;
+    width: 0%;
+    background: #00ffcc;
+}
+
+#status {
+    margin-top: 15px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🕵️ Missão: Código Secreto</h1>
+    <p>Responda corretamente para invadir o sistema...</p>
+
+    <div id="barra">
+        <div id="progresso"></div>
+    </div>
+
+    <p id="pergunta">Carregando missão...</p>
+
+    <button onclick="responder(true)">Verdadeiro</button>
+    <button onclick="responder(false)">Falso</button>
+
+    <h2>Pontos: <span id="pontos">0</span>/5</h2>
+    <p id="status"></p>
+</div>
+
+<script>
+let perguntas = [
+    { texto: "O planeta Terra é redondo", resposta: true },
+    { texto: "O gelo é quente", resposta: false },
+    { texto: "HTML é linguagem de programação", resposta: false },
+    { texto: "O Brasil fica na América do Sul", resposta: true },
+    { texto: "Cachorros voam naturalmente", resposta: false },
+    { texto: "A água ferve a 100°C", resposta: true },
+    { texto: "O Sol é uma estrela", resposta: true }
+];
+
+let pontos = 0;
+let atual = 0;
+
+function carregarPergunta() {
+    document.getElementById("pergunta").innerText = perguntas[atual].texto;
+}
+
+function atualizarBarra() {
+    let progresso = (pontos / 5) * 100;
+    document.getElementById("progresso").style.width = progresso + "%";
+}
+
+function responder(resp) {
+    if (perguntas[atual].resposta === resp) {
+        pontos++;
+        document.getElementById("pontos").innerText = pontos;
+        document.getElementById("status").innerText = "✔ Acesso autorizado...";
+        atualizarBarra();
+
+        if (pontos === 5) {
+            document.body.innerHTML = `
+                <h1 style="color:lime">🔓 SISTEMA INVADIDO</h1>
+                <h2>Código Secreto:</h2>
+                <p style="font-size:22px"><b>Nicki Minaj Rainha do rap</b></p>
+                <p>Missão concluída com sucesso agente 😎</p>
+            `;
+            return;
+        }
+
+        atual = (atual + 1) % perguntas.length;
+        carregarPergunta();
+    } else {
+        document.body.innerHTML = `
+            <h1 style="color:red">🚨 ACESSO NEGADO</h1>
+            <h2>GAME OVER</h2>
+            <p>Você foi detectado pelo sistema...</p>
+        `;
+    }
+}
+
+carregarPergunta();
+</script>
+
+</body>
+</html>
